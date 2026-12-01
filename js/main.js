@@ -97,6 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
     unsupportedConnectBtn.textContent = t.connect;
     connectBtn.textContent = t.connect;
     docsLink.textContent = t.docs;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const value = t.page[el.dataset.i18n];
+      if (value) el.textContent = value;
+    });
 
     firmwareOptions.forEach((option) => {
       const key = option.getAttribute('data-firmware-key');
