@@ -5,7 +5,7 @@ It provides a browser-based installer for supported ESP firmware builds.
 
 ## Production
 
-[webflasher.robonomics.network](https://webflasher.robonomics.network)
+[flasher.cyberpunks.shop](https://flasher.cyberpunks.shop)
 
 ## Altruist firmware channels
 
