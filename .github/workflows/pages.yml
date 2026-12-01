@@ -1,0 +1,51 @@
+name: Deploy installer
+
+# The site is built here instead of being served straight from the branch:
+# the Altruist application images are pulled from altruist-firmware releases
+# at build time, so a firmware update never needs a commit to this repository.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+  # altruist-firmware sends this after it publishes a release or the testing build
+  repository_dispatch:
+    types: [altruist-firmware-published]
+  # safety net if a dispatch is missed
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Altruist firmware from releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/fetch_altruist_firmware.sh
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

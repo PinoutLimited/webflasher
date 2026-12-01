@@ -20,15 +20,28 @@ Legacy `*_DEV.manifest.json` Altruist URLs are kept as compatibility aliases for
 the corresponding Testing manifests, but they are no longer shown in the
 installer UI.
 
-CI-published Altruist manifests show the firmware version and source commit.
-Firmware CI updates this metadata and the cache-busting query with:
+### Where the Altruist firmware comes from
+
+The application images are not stored in this repository. The Pages workflow
+(`.github/workflows/pages.yml`) runs `scripts/fetch_altruist_firmware.sh`, which
+downloads them from [altruist-firmware releases](https://github.com/PinoutLimited/altruist-firmware/releases)
+and stamps the manifests with the version and source commit:
+
+- **Stable** is the latest published release.
+- **Testing** is the rolling pre-release tagged `testing`, rebuilt on every
+  push to `esp32-dev`.
+
+altruist-firmware triggers a rebuild with a `repository_dispatch` event
+(`altruist-firmware-published`); an hourly scheduled run catches anything
+missed. Bootloader, partition table and `boot_app0` images stay in
+`firmware/Altruist/` because they belong to the flash layout, not to a
+firmware version.
+
+To build the site locally with the current firmware:
 
 ```sh
-python scripts/update_altruist_manifests.py \
-  --channel testing \
-  --urban-version R-URB_2026-06.1 \
-  --insight-version R-INS_2026-06.1 \
-  --commit 0123456789abcdef
+scripts/fetch_altruist_firmware.sh
+python3 -m http.server
 ```
 
 ## Device Integration Guides

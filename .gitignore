@@ -1,3 +1,7 @@
 .vscode/
 builds
-.DS_Store
+.DS_Store# Altruist application images come from altruist-firmware releases at build time
+# (scripts/fetch_altruist_firmware.sh); bootloader, partition and boot_app0 images stay in git.
+firmware/Altruist/latest32c*_en*.bin*
+firmware/Altruist/latest32c*_ru*.bin*
+firmware/Altruist/latest32c*.version
