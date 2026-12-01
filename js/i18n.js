@@ -13,6 +13,20 @@ window.WEBFLASHER_I18N = {
     commitLabel: 'Commit',
     urbanC3Notice: "Important: for correct flashing of ESP32-C3 (OLD_VERSION_ALTRUIST), disconnect the microphone from the noise sensor connector and place a 10 kOhm resistor between 3V3 and SD to apply a pull-up on GPIO8.",
     readWiki: 'Read article on wiki',
+    page: {
+      topOpenSource: 'Unique open-source smart hardware',
+      topEu: 'Made and shipped from the EU',
+      topWarranty: '2-year warranty',
+      navShop: 'Air quality monitors',
+      navMap: 'Sensor map',
+      title: 'Firmware installer',
+      lead: 'Flash an Altruist monitor or another open device straight from the browser. Connect it to your computer with a USB cable, pick the firmware and the chip, then press Connect.',
+      step1: 'Choose the firmware',
+      step2: 'Choose the chip',
+      step3: 'Connect over USB and install',
+      footerText: 'Open-source hardware and firmware: your device, your data, no mandatory cloud.',
+      footerCta: 'Visit the shop'
+    },
     manifestDescriptions: {
       Altruist_URBAN_EN: "This firmware is for the Altruist Air Quality Monitoring Sensor's Urban (Outdoor) Module.",
       Altruist_URBAN_EN_TESTING: "This firmware is for the Altruist Air Quality Monitoring Sensor's Urban (Outdoor) Module.",
@@ -52,6 +66,20 @@ window.WEBFLASHER_I18N = {
     commitLabel: 'Коммит',
     urbanC3Notice: 'Важно: для корректной прошивки ESP32-C3 (OLD_VERSION_ALTRUIST) отключите микрофон (датчик шума) от соответствующего разъема и установите резистор 10 кОм между контактами 3V3 и SD, выполнив подтяжку (PULLUP) GPIO8.',
     readWiki: 'Читать статью в вики',
+    page: {
+      topOpenSource: 'Уникальное умное железо с открытым кодом',
+      topEu: 'Сделано и отправляется из ЕС',
+      topWarranty: 'Гарантия 2 года',
+      navShop: 'Мониторы качества воздуха',
+      navMap: 'Карта датчиков',
+      title: 'Установка прошивки',
+      lead: 'Прошейте монитор Altruist или другое открытое устройство прямо из браузера. Подключите его к компьютеру USB-кабелем, выберите прошивку и чип, затем нажмите «Подключить».',
+      step1: 'Выберите прошивку',
+      step2: 'Выберите чип',
+      step3: 'Подключите по USB и установите',
+      footerText: 'Открытое железо и прошивки: ваше устройство, ваши данные, без обязательного облака.',
+      footerCta: 'В магазин'
+    },
     manifestDescriptions: {
       Altruist_URBAN_EN: 'Это прошивка для городского (уличного) модуля датчика качества воздуха Altruist.',
       Altruist_URBAN_EN_TESTING: 'Это прошивка для городского (уличного) модуля датчика качества воздуха Altruist.',

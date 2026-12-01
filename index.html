@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robonomics ESP Installer</title>
+  <title>Altruist Firmware Installer | Cyberpunks.shop</title>
+  <meta name="description" content="Flash Altruist air quality monitors and other open hardware from your browser over USB.">
 
   <link rel="stylesheet" href="styles/normalize.css" />
   <link rel="stylesheet" href="styles/simplebar.css" />
@@ -13,29 +14,47 @@
 
 <body>
 
-  <section class="app">
+  <div class="topbar">
+    <span data-i18n="topOpenSource">Unique open-source smart hardware</span>
+    <span data-i18n="topEu">Made and shipped from the EU</span>
+    <span data-i18n="topWarranty">2-year warranty</span>
+  </div>
 
+  <header class="header">
+    <div class="container header-content">
+      <a class="header-logo" href="https://cyberpunks.shop/" aria-label="Cyberpunks.shop">
+        <img src="images/cyberpunks.shop-logo.webp" alt="Cyberpunks.shop" width="72" height="54">
+      </a>
+      <nav class="header-nav">
+        <a href="https://cyberpunks.shop/" data-i18n="navShop">Air quality monitors</a>
+        <a href="https://sensors.social/" data-i18n="navMap">Sensor map</a>
+        <a id="docs-link" target="_blank" href="https://github.com/PinoutLimited/webflasher">Documentation & code</a>
+      </nav>
+      <div class="lang-switcher">
+        <label for="lang-select">Language</label>
+        <select id="lang-select" name="language" aria-label="Language switch">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
     <div class="container">
 
-      <div class="top-wrapper">
-        <div class="lang-switcher">
-          <label for="lang-select">Language</label>
-          <select id="lang-select" name="language" aria-label="Language switch">
-            <option value="en">EN</option>
-            <option value="ru">RU</option>
-          </select>
-        </div>
+      <div class="intro">
+        <h1 data-i18n="title">Firmware installer</h1>
+        <p class="lead" data-i18n="lead">Flash an Altruist monitor or another open device straight from the browser. Connect it to your computer with a USB cable, pick the firmware and the chip, then press Connect.</p>
+      </div>
 
-        <div class="msg invisible" id="customBar" data-simplebar data-simplebar-auto-hide="false" data-simplebar-scrollbar-max-size="70">
-          <esp-web-install-button class="invisible">
-            <span slot="unsupported">
-              <span id="unsupported-main">This browser doesn't support installing things on ESP devices.</span>
-              <span id="unsupported-sub" class="bottom-line">Please use Google Chrome or Microsoft Edge desktop version.</span>
-            </span>
-          </esp-web-install-button>
-          <p class="description"></p>
-        </div>
-    
+      <ol class="steps">
+        <li><b>1</b><span data-i18n="step1">Choose the firmware</span></li>
+        <li><b>2</b><span data-i18n="step2">Choose the chip</span></li>
+        <li><b>3</b><span data-i18n="step3">Connect over USB and install</span></li>
+      </ol>
+
+      <div class="card">
         <div class="select-wrapper">
           <select name="firmware" required>
             <option value="" disabled selected>Select Firmware</option>
@@ -53,33 +72,40 @@
           <select name="chip" required>
             <option class="placeholder" value="" disabled selected>Select chip</option>
           </select>
-          <button disabeld class="btn btn-unsupported">Connect</button>
+          <button disabled class="btn btn-unsupported">Connect</button>
           <esp-web-install-button>
             <button class="btn" slot="activate">Connect</button>
           </esp-web-install-button>
         </div>
 
+        <div class="msg invisible" id="customBar" data-simplebar data-simplebar-auto-hide="false" data-simplebar-scrollbar-max-size="70">
+          <esp-web-install-button class="invisible">
+            <span slot="unsupported">
+              <span id="unsupported-main">This browser doesn't support installing things on ESP devices.</span>
+              <span id="unsupported-sub" class="bottom-line">Please use Google Chrome or Microsoft Edge desktop version.</span>
+            </span>
+          </esp-web-install-button>
+          <p class="description"></p>
+        </div>
       </div>
 
-
-
-
-      <div class="bottom-wrapper">
-        <h1>
-          <span>Robonomics</span>
-          ESP Installer
-        </h1>
-
-        <a id="docs-link" target="_blank" href="https://github.com/airalab">Documentation & code</a>
-      </div>
-  
-  
     </div>
+  </main>
 
-  </section>
-  
+  <footer class="footer">
+    <div class="footer-pattern">
+      <div class="container">
+        <p data-i18n="footerText">Open-source hardware and firmware: your device, your data, no mandatory cloud.</p>
+        <a class="footer-cta" href="https://cyberpunks.shop/" data-i18n="footerCta">Visit the shop</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> cyberpunks.shop</span>
+      <span>Pinout Limited, Cyprus</span>
+    </div>
+  </footer>
 
-
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script src="libs/simplebar.min.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
